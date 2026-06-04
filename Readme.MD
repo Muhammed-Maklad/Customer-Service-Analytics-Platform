@@ -1,7 +1,8 @@
 ﻿![header](./Images/Header.gif)
 
+![SILA Logo](./Images/SILA.png)
 
-# Telecom Customer Management System
+# SILA Customer Management System
 
 A comprehensive relational database system for managing telecom customer data, call operations, billing, services, and employee workflows.
 
@@ -558,7 +559,125 @@ The data warehouse follows a **Galaxy Schema** design pattern with the following
 
 ---
 
+## Data Validation
 
+### Overview
+Data validation is a critical quality assurance layer that ensures all data entering the data warehouse meets strict quality standards and business requirements. Before data is loaded into the analytical warehouse, it undergoes comprehensive validation checks to identify and correct data quality issues.
+
+### Data Validation Process
+
+The validation layer performs the following critical functions:
+
+1. **Data Completeness Checks** - Ensures all required fields contain valid data
+2. **Format Validation** - Verifies data conforms to expected formats and patterns
+3. **Range & Constraint Validation** - Confirms values fall within acceptable ranges
+4. **Business Rule Validation** - Validates against specific business logic requirements
+5. **Referential Integrity** - Ensures foreign key relationships are valid
+6. **Duplicate Detection** - Identifies and flags duplicate records
+7. **Outlier Detection** - Flags unusual or suspicious values for review
+
+### Data Quality Analysis
+
+The following visualizations show data quality assessment across key dimensions:
+
+#### Billing Data Validation
+
+![Billing CLTV](./Images/Data%20Validation/Billing_CLTV.png)
+
+**Status:** Needs Transformation - CLTV (Customer Lifetime Value) shows heavily right-skewed distribution with outliers requiring normalization for predictive modeling.
+
+![Billing Total Charges](./Images/Data%20Validation/Billing_Total_Charges.png)
+
+**Status:** Usable with Processing - Total Charges distribution is suitable for analysis with appropriate outlier handling.
+
+![Billing Total Revenue](./Images/Data%20Validation/Billing_Total_Revenue.png)
+
+**Status:** Usable with Processing - Total Revenue metrics ready for analytical use after minor data transformations.
+
+---
+
+#### Call Log Data Validation
+
+![Call Count Called](./Images/Data%20Validation/Call_Log_Count_Called.png)
+
+**Status:** Good for Analysis - Call counts distribution shows normal patterns suitable for direct analysis.
+
+![Call Phone Number](./Images/Data%20Validation/Call_Phone_Number.png)
+
+**Status:** Good for Analysis - Phone number distribution validates correctly with no major data quality issues.
+
+---
+
+#### Customer Data Validation
+
+![Customer Dependents](./Images/Data%20Validation/Customer_Dependents.png)
+
+**Status:** Good for Analysis - Dependent counts show discrete distribution appropriate for segmentation.
+
+![Customer Rating](./Images/Data%20Validation/Customer_Rating.png)
+
+**Status:** Good for Analysis - Customer ratings are normally distributed and ready for analysis.
+
+---
+
+#### Churn Data Validation
+
+![Churn Score](./Images/Data%20Validation/Churn_Churn_Score.png)
+
+**Status:** Good - Churn scores show approximately normal distribution suitable for predictive modeling.
+
+![Churn Satisfaction Score](./Images/Data%20Validation/Churn_Satisfaction_Score.png)
+
+**Status:** Good for Analysis - Satisfaction scores show discrete/ordinal distribution valid for analysis.
+
+---
+
+#### Location Data Validation
+
+![Location Latitude](./Images/Data%20Validation/Location_Latitude.png)
+
+**Status:** Good for Analysis - Latitude coordinates show valid geographic distribution.
+
+![Location Longitude](./Images/Data%20Validation/Location_Longitude.png)
+
+**Status:** Good for Analysis - Longitude coordinates display approximately normal distribution.
+
+---
+
+#### Time Data Validation
+
+![Time Tenure in Months](./Images/Data%20Validation/Time_Tenure_in_Months.png)
+
+**Status:** Good - Tenure duration shows normal distribution appropriate for lifecycle analysis.
+
+---
+
+#### Problem Data Validation
+
+![Problem Solved](./Images/Data%20Validation/Problem_Solved.png)
+
+**Status:** Good for Analysis - Problem resolution status shows 70.1% resolution rate, indicating healthy problem management.
+
+---
+
+### Validation Rules Summary
+
+| Data Element | Validation Rule | Status |
+|---|---|---|
+| Customer CLTV | Range: 0 - 80,000 | Needs Review |
+| Total Charges | Range: 0 - 120,000 | Valid |
+| Total Revenue | Range: 0 - 120,000 | Valid |
+| Call Count | Range: 1 - 8 | Valid |
+| Phone Numbers | Valid telecom format | Valid |
+| Customer Rating | Range: 0 - 10 | Valid |
+| Churn Score | Range: 0 - 100 | Valid |
+| Satisfaction Score | Range: 1 - 5 | Valid |
+| Tenure (Months) | Range: 0 - 120 | Valid |
+| Problem Resolution | Binary (0/1) | Valid (70.1% resolved) |
+| Latitude | Range: 24 - 31 | Valid |
+| Longitude | Range: 27 - 34 | Valid |
+
+---
 
 ## Power BI Dashboards
 
@@ -981,99 +1100,6 @@ A comprehensive collection of interactive Power BI dashboards designed for advan
 
 ---
 
-## Web Application Interface
-
-The telecom customer management system features a modern web application with intuitive user interface for managing customer data, calls, billing, and operations.
-
-### Application Screenshots Gallery
-
-#### Main Dashboard and Navigation
-
-![Web App Main Screen](./Images/WebApp/Screenshot%202026-05-21%20001820.png)
-
-**Features:** Central hub displaying key operational metrics, quick access to main functions, and real-time performance indicators. Provides easy navigation to customer management, billing, reports, and settings modules.
-
----
-
-#### Customer Management Interface
-
-![Customer Management](./Images/WebApp/Screenshot%202026-05-21%20001812.png)
-
-**Features:** Comprehensive customer data management interface with search, filtering, and profile editing capabilities. Displays customer information, service subscriptions, and account status.
-
----
-
-#### Call Management and Logging
-
-![Call Management](./Images/WebApp/Screenshot%202026-05-21%20001713.png)
-
-**Features:** Call logging and tracking interface allowing staff to record call details, duration, outcomes, and customer interactions. Supports real-time call status updates.
-
----
-
-#### Billing and Invoice Management
-
-![Billing Interface](./Images/WebApp/Screenshot%202026-05-21%20001704.png)
-
-**Features:** Billing operations module for generating invoices, tracking payments, and managing billing cycles. Displays billing history and payment status.
-
----
-
-#### Service and Offer Management
-
-![Services Management](./Images/WebApp/Screenshot%202026-05-21%20001650.png)
-
-**Features:** Interface for managing telecom services and promotional offers. Allows configuration of service packages, pricing, and offer eligibility rules.
-
----
-
-#### Problem and Solution Tracking
-
-![Problem Tracking](./Images/WebApp/Screenshot%202026-05-21%20001641.png)
-
-**Features:** Problem ticketing system for tracking customer issues and their resolution progress. Links problems to calls and solutions.
-
----
-
-#### Employee and Department Management
-
-![Employee Management](./Images/WebApp/Screenshot%202026-05-21%20001632.png)
-
-**Features:** HR and organizational management interface for employee profiles, department assignments, and team structures.
-
----
-
-#### Reporting and Analytics
-
-![Reports Module](./Images/WebApp/Screenshot%202026-05-21%20001621.png)
-
-**Features:** Built-in reporting module providing real-time data export and custom report generation from operational data.
-
----
-
-#### System Settings and Configuration
-
-![Settings Interface](./Images/WebApp/Screenshot%202026-05-21%20001613.png)
-
-**Features:** Administrative settings for user management, system configuration, and integration options.
-
----
-
-#### Data Analytics Dashboard
-
-![Analytics View](./Images/WebApp/Screenshot%202026-05-21%20001603.png)
-
-**Features:** Embedded analytics dashboard showing real-time KPIs and operational metrics within the application.
-
----
-
-#### Search and Filter Interface
-
-![Search Interface](./Images/WebApp/Screenshot%202026-05-21%20001543.png)
-
-**Features:** Advanced search and filtering interface for querying customer data, calls, and transactions across the system.
-
----
 ## Tableau Dashboards
 
 A suite of interactive Tableau dashboards providing sophisticated data visualization and exploration capabilities. These dashboards complement the Power BI and Excel dashboards, offering alternative perspectives and analytical approaches to business intelligence.
@@ -1366,3 +1392,103 @@ Monitors problem reporting and resolution processes with focus on efficiency and
 
 ---
 
+
+## Web Application Interface
+
+The telecom customer management system features a modern web application with intuitive user interface for managing customer data, calls, billing, and operations.
+
+### Application Demo Video
+
+📹 **[Watch Application Demo Video](./Images/WebApp/APP.mp4)** - Complete walkthrough of the web application interface, features, and functionality.
+
+---
+
+### Application Screenshots Gallery
+
+#### Main Dashboard and Navigation
+
+![Web App Main Screen](./Images/WebApp/Screenshot%202026-05-21%20001820.png)
+
+**Features:** Central hub displaying key operational metrics, quick access to main functions, and real-time performance indicators. Provides easy navigation to customer management, billing, reports, and settings modules.
+
+---
+
+#### Customer Management Interface
+
+![Customer Management](./Images/WebApp/Screenshot%202026-05-21%20001812.png)
+
+**Features:** Comprehensive customer data management interface with search, filtering, and profile editing capabilities. Displays customer information, service subscriptions, and account status.
+
+---
+
+#### Call Management and Logging
+
+![Call Management](./Images/WebApp/Screenshot%202026-05-21%20001713.png)
+
+**Features:** Call logging and tracking interface allowing staff to record call details, duration, outcomes, and customer interactions. Supports real-time call status updates.
+
+---
+
+#### Billing and Invoice Management
+
+![Billing Interface](./Images/WebApp/Screenshot%202026-05-21%20001704.png)
+
+**Features:** Billing operations module for generating invoices, tracking payments, and managing billing cycles. Displays billing history and payment status.
+
+---
+
+#### Service and Offer Management
+
+![Services Management](./Images/WebApp/Screenshot%202026-05-21%20001650.png)
+
+**Features:** Interface for managing telecom services and promotional offers. Allows configuration of service packages, pricing, and offer eligibility rules.
+
+---
+
+#### Problem and Solution Tracking
+
+![Problem Tracking](./Images/WebApp/Screenshot%202026-05-21%20001641.png)
+
+**Features:** Problem ticketing system for tracking customer issues and their resolution progress. Links problems to calls and solutions.
+
+---
+
+#### Employee and Department Management
+
+![Employee Management](./Images/WebApp/Screenshot%202026-05-21%20001632.png)
+
+**Features:** HR and organizational management interface for employee profiles, department assignments, and team structures.
+
+---
+
+#### Reporting and Analytics
+
+![Reports Module](./Images/WebApp/Screenshot%202026-05-21%20001621.png)
+
+**Features:** Built-in reporting module providing real-time data export and custom report generation from operational data.
+
+---
+
+#### System Settings and Configuration
+
+![Settings Interface](./Images/WebApp/Screenshot%202026-05-21%20001613.png)
+
+**Features:** Administrative settings for user management, system configuration, and integration options.
+
+---
+
+#### Data Analytics Dashboard
+
+![Analytics View](./Images/WebApp/Screenshot%202026-05-21%20001603.png)
+
+**Features:** Embedded analytics dashboard showing real-time KPIs and operational metrics within the application.
+
+---
+
+#### Search and Filter Interface
+
+![Search Interface](./Images/WebApp/Screenshot%202026-05-21%20001543.png)
+
+**Features:** Advanced search and filtering interface for querying customer data, calls, and transactions across the system.
+
+---
